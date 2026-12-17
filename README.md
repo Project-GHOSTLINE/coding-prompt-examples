@@ -1,8 +1,8 @@
 # Coding prompt examples · Exemples de programmation
 
-Pick a question, predict the result, then run the file. Each link opens the corresponding prompt on [Coding Prompts](https://coding-prompts.dev/). See [how the examples are checked](https://coding-prompts.dev/methodology).
+Pick a question, predict the result, then run the file. Each link opens the corresponding prompt on [Coding Prompts](https://coding-prompts.dev/). See [how three targeted cases catch bugs that routine checks miss](https://coding-prompts.dev/methodology#test-cases).
 
-Choisis une question, prédis le résultat et exécute le fichier. Chaque lien mène au prompt correspondant sur [Coding Prompts en français](https://coding-prompts.dev/fr). Consulte [la méthode de vérification](https://coding-prompts.dev/fr/methodology).
+Choisis une question, prédis le résultat et exécute le fichier. Chaque lien mène au prompt correspondant sur [Coding Prompts en français](https://coding-prompts.dev/fr). Découvre [trois tests ciblés qui révèlent des bogues passés inaperçus](https://coding-prompts.dev/fr/methodology#test-cases).
 
 | File · Fichier | English | Français |
 | --- | --- | --- |
@@ -15,6 +15,12 @@ Choisis une question, prédis le résultat et exécute le fichier. Chaque lien m
 | [`javascript-search.cjs`](./javascript-search.cjs) | [Why does “ tea ” miss Tea and Teapot?](https://coding-prompts.dev/javascript-search) | [Pourquoi « tea » avec des espaces ne trouve-t-il ni Tea ni Teapot ?](https://coding-prompts.dev/fr/javascript-search) |
 | [`python-rounding.py`](./python-rounding.py) | [Why does Python round 2.5 to 2?](https://coding-prompts.dev/python-rounding) | [Pourquoi Python arrondit-il 2,5 à 2 ?](https://coding-prompts.dev/fr/python-rounding) |
 | [`sql-join-counts.sql`](./sql-join-counts.sql) | [Why does a join inflate my total?](https://coding-prompts.dev/sql-join-counts) | [Pourquoi une jointure gonfle-t-elle le total ?](https://coding-prompts.dev/fr/sql-join-counts) |
+
+## Try a one-character change · Change un seul caractère
+
+Run `node session-expiry.cjs`. In a copy, change `now < expires` to `now <= expires` and run it again. The session still opens at second 99 and redirects at 101. Only second 100 exposes the extra second of access. Ask your assistant to check that exact instant when you write the prompt.
+
+Lance `node session-expiry.cjs`. Dans une copie, remplace `now < expires` par `now <= expires` et relance le script. La session s’ouvre toujours à 99 secondes et la redirection a toujours lieu à 101. Seul le test à 100 révèle la seconde d’accès en trop. Dans ton prompt, demande à ton assistant de vérifier cet instant précis.
 
 ## Run the examples · Exécuter les exemples
 
