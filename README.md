@@ -14,7 +14,48 @@ Choisis une question, prédis le résultat et exécute le fichier. Chaque lien m
 | [`session-expiry.cjs`](./session-expiry.cjs) | [What happens at the expiry boundary?](https://coding-prompts.dev/explain-prompt) | [Que se passe-t-il à l’instant d’expiration ?](https://coding-prompts.dev/fr/explain-prompt) |
 | [`javascript-search.cjs`](./javascript-search.cjs) | [Why does “ tea ” miss Tea and Teapot?](https://coding-prompts.dev/javascript-search) | [Pourquoi « tea » avec des espaces ne trouve-t-il ni Tea ni Teapot ?](https://coding-prompts.dev/fr/javascript-search) |
 | [`python-rounding.py`](./python-rounding.py) | [Why does Python round 2.5 to 2?](https://coding-prompts.dev/python-rounding) | [Pourquoi Python arrondit-il 2,5 à 2 ?](https://coding-prompts.dev/fr/python-rounding) |
-| [`sql-join-counts.sql`](./sql-join-counts.sql) | [Why does a join inflate my total?](https://coding-prompts.dev/sql-join-counts) | [Pourquoi une jointure gonfle-t-elle le total ?](https://coding-prompts.dev/fr/sql-join-counts) |
+| [`sql-join-counts.sql`](./sql-join-counts.sql) | [Why does a SQL JOIN double the order total?](https://coding-prompts.dev/sql-join-counts) | [Pourquoi ma somme double-t-elle après une jointure SQL ?](https://coding-prompts.dev/fr/sql-join-counts) |
+
+## SQL · One order, one amount · Une commande, un montant
+
+Guía en español · [¿Por qué se duplica la suma con JOIN?](https://coding-prompts.dev/es/sql-join-counts)
+
+In a copy of `sql-join-counts.sql`, change only `(2,1200)` to `(2,1201)`. The correct total rises by one cent. Why does `SUM(DISTINCT ...)` jump by 1,201 cents?
+
+Dans une copie du fichier, remplace seulement `(2,1200)` par `(2,1201)`. Le bon total augmente d’un cent. Pourquoi `SUM(DISTINCT ...)` augmente-t-elle de 1 201 cents ?
+
+En una copia del archivo, cambia solo `(2,1200)` por `(2,1201)`. El total correcto sube un centavo. ¿Por qué aumenta en 1201 centavos la suma con `DISTINCT`?
+
+| Input · Entrée · Datos | JOIN | SUM(DISTINCT …) | EXISTS |
+| --- | ---: | ---: | ---: |
+| 1200 + 1200 | 3600 | 1200 | 2400 |
+| 1200 + 1201 | 3601 | 2401 | 2401 |
+
+With equal prices, `DISTINCT` keeps one amount. After the change, it keeps both.
+
+À prix égal, `DISTINCT` ne conserve qu’un montant. Après la modification, les deux sont différents et chacun est compté.
+
+Si los precios coinciden, `DISTINCT` conserva un solo importe. Al cambiar el precio, suma los dos.
+
+## Review one change · Relire une modification
+
+[Open the reusable review prompt · Ouvrir le prompt de revue](./.github/prompts/review-one-change.prompt.md)
+
+**English**
+
+1. Paste the Markdown body into your assistant and ask for a `demo`. In VS Code sessions that support [prompt files](https://code.visualstudio.com/docs/copilot/customization/prompt-files), use `/review-one-change demo` from this repository.
+2. Save just the JavaScript block in a temporary `review-demo.cjs` file and run `node review-demo.cjs`. Expect `2 1` then `2 2`. Each line shows calls, then saved orders. Only the paused version saves two orders.
+3. Replace the `Promise.all` line with two consecutive `await submit(7)` lines. Both trials print `2 1`. A sequential test misses the regression.
+
+**Français**
+
+1. Copie le corps du fichier Markdown dans ton assistant et demande une démo en français. Si ta session VS Code prend en charge les fichiers de prompt, lance `/review-one-change demo en français` depuis ce dépôt.
+2. Enregistre seulement le bloc JavaScript dans un fichier temporaire `review-demo.cjs`, puis lance `node review-demo.cjs`. Tu dois obtenir `2 1`, puis `2 2`. Chaque ligne donne le nombre d’appels, puis le nombre de commandes enregistrées. Seule la variante avec une pause enregistre deux commandes.
+3. Remplace la ligne `Promise.all` par deux lignes successives `await submit(7)`. Les deux essais affichent `2 1`. Un test séquentiel laisse passer la régression.
+
+We maintain Coding Prompts. We used AI assistance to draft these exercises and checked the outputs locally.
+
+Nous maintenons Coding Prompts. Nous avons rédigé ces exercices avec l’aide d’une IA et vérifié les résultats localement.
 
 ## Try a one-character change · Change un seul caractère
 
