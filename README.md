@@ -28,6 +28,10 @@ Run each command from the folder containing the files. Use Node.js for `.cjs`, P
 
 Lance chaque commande dans le dossier des fichiers. Utilise Node.js pour les fichiers `.cjs`, Python 3.9 ou plus récent pour les fichiers `.py` et la ligne de commande SQLite pour le fichier `.sql`. La facture nécessite les données du fuseau `America/Toronto`. Pour le test de remboursement, copie `refund.test.js` dans un projet équipé de Vitest 4 et lance sa commande dans ce projet.
 
+We ran the nine files on December 22, 2026 with Node.js 25.6.0, Python 3.9.6, SQLite 3.54.0 and Vitest 4.1.12.
+
+Nous avons exécuté les neuf fichiers le 22 décembre 2026 avec Node.js 25.6.0, Python 3.9.6, SQLite 3.54.0 et Vitest 4.1.12.
+
 ## Expected results · Résultats attendus
 
 These small examples use fictional data. Compare the output with the block below each command, then change one input at a time. Check the behavior in your own application before adopting a change.
@@ -36,16 +40,16 @@ Ces exemples utilisent des données fictives. Compare la sortie au bloc sous cha
 
 ### `cart-reload.cjs`
 
-Two reloads keep the total at $12. Adding one more item raises it to $24. The assertion also checks that adding the saved quantity on every reload fails.
+Two reloads keep the total at $12. Add the same item again, save the cart and reload. Both the addition and the final reload must show $24. The test rejects a restore that adds the saved quantity twice or always returns one item.
 
-Deux rechargements laissent le total à 12 $. Un deuxième article le porte à 24 $. Le test vérifie aussi que la version qui additionne la quantité sauvegardée à chaque rechargement échoue.
+Deux rechargements laissent le total à 12 $. Ajoute à nouveau le même article, enregistre le panier et recharge la page. Le total doit afficher 24 $ après l’ajout et après le dernier rechargement. Le test rejette une restauration qui double la quantité ou qui la ramène toujours à un.
 
 ~~~sh
 node cart-reload.cjs
 ~~~
 
 ~~~text
-12 12 24
+12 12 24 24
 ~~~
 
 ### `catalog-search.cjs`
@@ -81,9 +85,9 @@ node duplicate-orders.cjs
 
 ### `invoice-date.py`
 
-Compare the old and new invoice dates for two UTC timestamps and a missing value. March 1 at 02:00 UTC still falls on February 29 in Toronto in 2024.
+The first column shows the invoice date and the second shows the PDF date. March 1, 2024 at 02:00 UTC falls on February 29 in Toronto. The assertions compare both functions before and after refactoring, including their signatures. Try removing the keyword-only restriction on `timestamp` in the new `pdf_date` function.
 
-Compare les anciennes et les nouvelles dates de facture pour deux heures UTC et une date absente. Le 1er mars 2024 à 2 h UTC, on est encore le 29 février à Toronto.
+La première colonne indique la date de la facture, la seconde celle du PDF. Le 1er mars 2024 à 2 h UTC, on est encore le 29 février à Toronto. Les assertions comparent le résultat et la signature des deux fonctions avant et après la refactorisation. Essaie de retirer l’astérisque et la virgule avant `timestamp` dans la nouvelle fonction `pdf_date`.
 
 ~~~sh
 python3 invoice-date.py
@@ -127,9 +131,9 @@ node session-expiry.cjs
 
 ### `javascript-search.cjs`
 
-In each of the first three rows, the original matches appear first and the corrected matches second. Only the first query changes. An empty string matches every label. The last three lines compare lowercasing alone with folding both strings. The final check reverses the accent, so an accented query also matches a plain label.
+The first three rows show the original and corrected matches side by side. Trimming and lowercasing change only the first result. The fourth line is false because lowercasing leaves the accent intact. In search, fold runs once on the query and once per label. The last two checks find “Thé” with “THE” and “the” with “Thé”. Filtering keeps the original spelling and order.
 
-Les trois premières lignes donnent les résultats avant et après correction. Seule la première recherche change. La chaîne vide correspond à tous les libellés. Les trois dernières lignes comparent les minuscules seules à la normalisation des deux chaînes. Le dernier test inverse l’accent pour vérifier que la requête « Thé » trouve aussi le libellé « the ».
+Les trois premières lignes comparent les résultats avant et après correction. Seule la première recherche change. La quatrième ligne donne false car le passage en minuscules conserve l’accent. Dans search, fold traite la saisie une fois, puis chaque libellé. Les deux derniers tests trouvent « Thé » avec « THE » et « the » avec « Thé ». Le filtre conserve l’orthographe et l’ordre des libellés.
 
 ~~~sh
 node javascript-search.cjs

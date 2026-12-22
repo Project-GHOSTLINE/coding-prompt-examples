@@ -7,5 +7,9 @@ for (const query of [' tea ', 'cocoa', '']) {
 }
 console.log('Thé'.toLowerCase().includes('the'))
 const fold = s => s.trim().normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-console.log(fold('Thé').includes(fold(' THE ')))
-console.log(fold('the').includes(fold(' Thé ')))
+function search(labels, query) {
+  const term = fold(query)
+  return labels.filter(label => fold(label).includes(term))
+}
+console.log(search(['Thé', 'Café'], ' THE ').includes('Thé'))
+console.log(search(['the', 'cafe'], ' Thé ').includes('the'))
